@@ -63,7 +63,7 @@ Perhaps the PiVPN setup deals with this for you.
 3. Scan the code through the Wireguard app, and it is all setup.
 4. Tips: add Wireguard shortcut to the Android dropdown menu for quick VPN access.
 
-## Setup Linux client
+## Setup computer client
 
 ### 1. Create a new client profile on the host.
 
@@ -77,10 +77,16 @@ Add a name for your connection. It says hyphens are allowed, but they did not wo
 
 ### 2. Install Wireguard on the client.
 
-For Ubuntu and Debian:
+Ubuntu and Debian
 
 ```bash
-sudo apt install wireguard resolvconf
+sudo apt install -y wireguard resolvconf
+```
+
+Arch
+
+```bash
+sudo pacman -Syu wireguard-tools systemd-resolvconf
 ```
 
 See guides for other distros [here](https://www.wireguard.com/install/).
@@ -102,6 +108,8 @@ Then, move the config file from the pi to your client device.
 ```bash
 scp pi@raspberry:~/configs/client-profile.conf /etc/wireguard/
 ```
+
+If you have permission issues, copy it to your home folder and then `sudo mv` into `/etc/wireguard/`.
 
 ### 4. Activate the VPN tunnel.
 
@@ -145,3 +153,7 @@ wg-quick: The config file must be a valid interface name, followed by .conf
 Try not using hyphens (-) in you client profile config file name.
 
 Also, make sure you run the `wg-quick up` command only follwed by the stem of the client profile file name, no extension.
+
+### Domain name
+
+You can change the IP address target of a profile by changing the `ENDPOINT` entry in the `.conf` file. It can be a domain name, if for example, used in conjunction with `DuckDNS`. This can be done either on the client or the server, but note that the profile on the client need to be setup again with the new information if this is changed on the server profile.
